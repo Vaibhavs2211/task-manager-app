@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <aside class="hero-panel">
+            <div class="hero-copy">
+                <p class="eyebrow">Intern Assignment</p>
+                <h1>Organize work across Todo, In Progress, and Done.</h1>
+                <p class="hero-text">
+                    A clean task manager with authentication, stage-based workflow, and a lightweight dashboard for daily planning.
+                </p>
+            </div>
+            <div class="hero-card">
+                <div class="hero-stat">
+                    <span>Focus</span>
+                    <strong>Three-stage flow</strong>
+                </div>
+                <div class="hero-stat">
+                    <span>Auth</span>
+                    <strong>Register and login</strong>
+                </div>
+                <div class="hero-stat">
+                    <span>Stack</span>
+                    <strong>HTML, CSS, JS + Spring Boot</strong>
+                </div>
+            </div>
+        </aside>
+
+        <main class="app-panel">
+            <section id="authSection" class="card auth-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Welcome</p>
+                        <h2 id="authTitle">Create your account</h2>
+                    </div>
+                    <button id="toggleAuthMode" class="text-button" type="button">Already have an account?</button>
+                </div>
+
+                <form id="authForm" class="stack">
+                    <div id="nameField">
+                        <label for="name">Full Name</label>
+                        <input id="name" name="name" type="text" placeholder="Enter your name">
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div>
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" placeholder="Enter your password" required>
+                    </div>
+                    <button id="authSubmitBtn" class="primary-button" type="submit">Register</button>
+                </form>
+                <p id="authMessage" class="message" role="status"></p>
+            </section>
+
+            <section id="dashboardSection" class="hidden">
+                <div class="topbar">
+                    <div>
+                        <p class="eyebrow">Workspace</p>
+                        <h2 id="welcomeText">Your tasks</h2>
+                    </div>
+                    <button id="logoutBtn" class="secondary-button" type="button">Logout</button>
+                </div>
+
+                <section class="card form-card">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Task Form</p>
+                            <h3 id="formTitle">Create a new task</h3>
+                        </div>
+                    </div>
+
+                    <form id="taskForm" class="stack">
+                        <input id="taskId" type="hidden">
+                        <div>
+                            <label for="title">Title</label>
+                            <input id="title" name="title" type="text" placeholder="Task title" required>
+                        </div>
+                        <div>
+                            <label for="description">Description</label>
+                            <textarea id="description" name="description" rows="4" placeholder="Add task details"></textarea>
+                        </div>
+                        <div>
+                            <label for="stage">Stage</label>
+                            <select id="stage" name="stage" required>
+                                <option value="TODO">Todo</option>
+                                <option value="IN_PROGRESS">In Progress</option>
+                                <option value="DONE">Done</option>
+                            </select>
+                        </div>
+                        <div class="actions">
+                            <button id="taskSubmitBtn" class="primary-button" type="submit">Save Task</button>
+                            <button id="cancelEditBtn" class="secondary-button hidden" type="button">Cancel Edit</button>
+                        </div>
+                    </form>
+                    <p id="taskMessage" class="message" role="status"></p>
+                </section>
+
+                <section class="board-section">
+                    <div class="board-header">
+                        <div>
+                            <p class="eyebrow">Task Board</p>
+                            <h3>Track work by stage</h3>
+                        </div>
+                        <button id="refreshBtn" class="text-button" type="button">Refresh</button>
+                    </div>
+                    <p id="boardMessage" class="message" role="status"></p>
+                    <div id="loadingState" class="loading hidden">Loading tasks...</div>
+                    <div class="board">
+                        <div class="column">
+                            <div class="column-header">
+                                <h4>Todo</h4>
+                                <span id="todoCount">0</span>
+                            </div>
+                            <div id="todoList" class="task-list"></div>
+                        </div>
+                        <div class="column">
+                            <div class="column-header">
+                                <h4>In Progress</h4>
+                                <span id="progressCount">0</span>
+                            </div>
+                            <div id="progressList" class="task-list"></div>
+                        </div>
+                        <div class="column">
+                            <div class="column-header">
+                                <h4>Done</h4>
+                                <span id="doneCount">0</span>
+                            </div>
+                            <div id="doneList" class="task-list"></div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
